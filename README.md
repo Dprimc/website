@@ -41,7 +41,7 @@ Cloudflare Workers Builds deploys every push to `main`:
 
 To deploy by hand, run `npx wrangler login` once, then `npm run deploy`.
 
-The Worker's name in Cloudflare must match `name` in `wrangler.jsonc` (`denisprimc-website`).
+The Worker's name in Cloudflare must match `name` in `wrangler.jsonc` (`denisprimc`).
 
 ## Privacy
 
