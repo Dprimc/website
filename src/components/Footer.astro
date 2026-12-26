@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site';
+---
+<footer>
+  <div class="container bar">
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <nav aria-label="Footer">
+      <a href={site.youtube}>YouTube</a>
+      {site.substack && <a href={site.substack}>Substack</a>}
+      <a href={site.linkedin}>LinkedIn</a>
+      <a href={site.github}>GitHub</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/privacy/#cookies">Cookie settings</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--card); border-top: 1px solid var(--border); font-size: 0.9375rem; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  a { padding-block: 0.625rem; font-weight: 600; }
+</style>

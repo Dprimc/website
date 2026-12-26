@@ -1,0 +1,63 @@
+---
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Privacy | Denis Primc" description="What information denisprimc.com collects, why, and how to change your cookie choice.">
+  <article class="container container--narrow section">
+    <h1>Privacy</h1>
+    <p class="updated">Last updated: 26 December 2026</p>
+
+    <p>This site is run by Denis Primc in Scotland. For any question about your information, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+    <h2 id="cookies">Cookie settings</h2>
+    <p>I use Google Analytics to see which pages people visit. It is off unless you accept it. If you accept, Google sets cookies whose names start with <code>_ga</code> and receives information such as the pages you open, your type of device and browser, and your approximate location.</p>
+    <p>Your choice is saved in your own browser. You can change it here at any time.</p>
+    <div class="card settings">
+      <p>Analytics cookies are <strong data-status>off</strong>.</p>
+      <button class="button button--secondary" type="button" data-toggle>Turn on</button>
+    </div>
+    <noscript><p>JavaScript is off in your browser, so analytics is off too.</p></noscript>
+
+    <h2>When you email me</h2>
+    <p>I use your name, email address and message to reply and to arrange any work you ask for. Please don't send passwords, access codes or confidential files.</p>
+
+    <h2>Password generator</h2>
+    <p>Passwords are made in your browser. They are not stored or sent, and that page never loads analytics.</p>
+
+    <h2>Hosting</h2>
+    <p>The site is hosted by Cloudflare. Like any web host, Cloudflare handles technical information such as your IP address to deliver pages and protect the site.</p>
+
+    <h2>Links to other sites</h2>
+    <p>YouTube, LinkedIn, GitHub and other sites I link to have their own privacy policies.</p>
+
+    <h2>Legal reasons and your rights</h2>
+    <p>I use analytics only with your consent. I answer emails and keep the site secure because of my legitimate interest in running the site, or to take steps you ask for before we agree any work.</p>
+    <p>Google and Cloudflare may handle information outside the UK. They describe their safeguards in the <a href="https://policies.google.com/privacy">Google privacy policy</a> and the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</p>
+    <p>You can ask me for a copy of the information I hold about you, or ask me to correct or delete it. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
+  </article>
+</Base>
+
+<script>
+  import { readChoice, saveChoice } from '../scripts/analytics';
+
+  const status = document.querySelector<HTMLElement>('[data-status]')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-toggle]')!;
+  const render = () => {
+    const on = readChoice() === 'accepted';
+    status.textContent = on ? 'on' : 'off';
+    toggle.textContent = on ? 'Turn off' : 'Turn on';
+  };
+  toggle.addEventListener('click', () => {
+    saveChoice(readChoice() === 'accepted' ? 'rejected' : 'accepted');
+    document.querySelector<HTMLElement>('[data-cookie-banner]')!.hidden = true;
+    render();
+  });
+  document.addEventListener('analytics-choice', render);
+  render();
+</script>
+
+<style>
+  .updated { margin-block: 0.75rem 2rem; color: var(--muted); }
+  article h2 { margin: 2.5rem 0 0.75rem; font-size: 1.5rem; }
+  .settings { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding: 1.25rem 1.5rem; }
+</style>

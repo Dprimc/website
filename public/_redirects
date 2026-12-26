@@ -1,0 +1,5 @@
+# The blog has moved to Substack. Temporary (302) until each post has a new address there.
+# Then replace these with one 301 line per post, for example:
+# /blog/from-fixing-home-computers-to-practical-it-support/ https://example.substack.com/p/... 301
+/blog / 302
+/blog/* / 302

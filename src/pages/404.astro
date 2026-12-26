@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | Denis Primc" description="This page doesn't exist." noindex>
+  <section class="container section">
+    <h1>This page doesn't exist</h1>
+    <p class="lead">The address may be wrong, or the page may have moved.</p>
+    <div class="actions">
+      <a class="button" href="/">Go to the homepage</a>
+      <a class="button button--secondary" href={site.youtube}>Watch on YouTube</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lead { margin-top: 1rem; }
+</style>

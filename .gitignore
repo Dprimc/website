@@ -1,34 +1,14 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Django stuff:
-*.log
-*.pot
-*.pyc
-*.db
-*.sqlite3
-
-# VS Code settings
-.vscode/
-
-# Python virtualenv
-venv/
+node_modules/
+dist/
+.astro/
+.wrangler/
 .env
-
-# Docker artefacts
-staticfiles/
-media/
-*.pid
-
-# Coverage and test artefacts
-htmlcov/
-.coverage*
-.pytest_cache/
-.mypy_cache/
-.tox/
-
-# OS files
+.env.*
+.dev.vars*
+*.log
+.vscode/
 .DS_Store
 Thumbs.db
+# Left over from the old Django site: never commit its database
+*.db
+*.sqlite3

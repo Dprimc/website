@@ -1,0 +1,114 @@
+---
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+const title = 'Start Your Business Online on a Budget | Denis Primc';
+const description =
+  "Practical, step-by-step help to choose a domain, set up business email and build your first website, without paying for tools you don't need.";
+const mail = `mailto:${site.email}?subject=Free%20first-business%20setup%20call`;
+
+const questions = [
+  ['How much does it cost to get started?', "It depends on your country and the tools you choose. A domain is commonly renewed yearly; email, hosting and AI tools can add recurring charges. We'll separate one-off and ongoing costs so you can decide what you actually need."],
+  ['Do I need to buy a new computer or server?', "Usually, start with the computer you already have. A home server can be useful for learning, but public hosting also needs reliable power and internet, backups, updates and security. We'll compare that with managed hosting before you decide."],
+  ['Do I need to know how to build a website?', 'No. The guidance is designed for beginners and explains each step in plain English. The goal is for you to understand the setup, not just copy a list of instructions.'],
+  ['Is the intro call free?', "Yes. The first conversation is free and there's no obligation. We'll clarify your goal and the next sensible step. Any further work and any costs are agreed in advance."],
+  ["Can you help if I'm outside Scotland?", "Remote guidance is available worldwide by arrangement. We'll confirm that the task, time zone and available tools are a good fit before going further."],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${site.url}/start-online/#service`,
+  name: 'Guided first-business online setup',
+  serviceType: 'Guidance choosing and setting up a domain, business email and simple website',
+  provider: { '@type': 'Person', '@id': `${site.url}/#denis`, name: site.name, url: `${site.url}/` },
+  areaServed: 'Worldwide, remote by arrangement',
+  url: `${site.url}/start-online/`,
+};
+---
+<Base title={title} description={description} schema={schema}>
+  <section class="container section">
+    <h1 class="title">Build your first business online, one clear step at a time.</h1>
+    <div class="stack intro">
+      <p class="lead">Choose a domain, set up business email and launch a simple website, without paying for tools you don't need yet.</p>
+      <p>You don't need to be a tech expert or buy a server on day one. Start with what you already have, understand the ongoing costs, and build the basics as you go.</p>
+    </div>
+    <div class="actions"><a class="button" href={mail}>Request a free intro call</a></div>
+    <p class="note">Or write to <a href={mail}>{site.email}</a>. Remote guidance worldwide by arrangement. No obligation to continue after the first conversation.</p>
+  </section>
+
+  <section class="section section--card">
+    <div class="container">
+      <h2 class="title">Your first online setup doesn't need to be complicated</h2>
+      <p class="lead intro">A small business can begin with a clear message, a way to be contacted and a simple place online. Add more only when it serves a real need.</p>
+      <dl class="rows basics">
+        <div><dt>Choose a domain name</dt><dd>Find a name you can keep and understand who controls the account. Check the renewal price and avoid add-ons you don't need yet.</dd></div>
+        <div><dt>Set up a professional email</dt><dd>Use an address at your domain. Compare mailbox plans, what each includes and whether the cost renews monthly or yearly.</dd></div>
+        <div><dt>Publish a useful first website</dt><dd>Explain what you offer, who it's for and how to contact you. Begin with the pages you need now; expand when your business gives you a reason.</dd></div>
+      </dl>
+      <p class="note">Some tools have ongoing charges. You choose them; I help you compare the trade-offs before you buy.</p>
+    </div>
+  </section>
+
+  <section class="container section split">
+    <div>
+      <h2>Make progress before everything feels perfect</h2>
+      <p class="intro">The aim is to help you understand each decision and take the next useful step, not bury you in software, jargon or a huge launch plan.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Start with your idea</h3><p>Clarify what you're offering and what a visitor needs to know first.</p></li>
+      <li><h3>Choose only the basics</h3><p>Compare a domain, business email and a simple website for your needs and country.</p></li>
+      <li><h3>Build, publish and learn</h3><p>Get the first version online, keep it secure and make small improvements as you learn from real people.</p></li>
+    </ol>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container split">
+      <div class="stack">
+        <h2>Can an old PC host your website?</h2>
+        <p>Sometimes, and it can be a great learning project. But a home server also needs reliable power and internet, backups, updates and secure configuration.</p>
+        <p>We'll compare home hosting with a managed host for your situation. The lowest upfront cost isn't always the simplest or most dependable choice for a public business website.</p>
+      </div>
+      <div class="stack">
+        <h3>Before you spend</h3>
+        <ul>
+          <li>Check what you already own.</li>
+          <li>List one-off and recurring costs separately.</li>
+          <li>Choose a setup you can maintain.</li>
+        </ul>
+        <p>I'm not here to promise that a website guarantees sales or that every tool is free. My approach is to explain the choices, help you avoid unnecessary spending and leave you able to understand and manage what you build.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container container--narrow section">
+    <h2>Before you buy anything</h2>
+    <div class="faq">
+      {questions.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+    </div>
+  </section>
+
+  <section class="section section--card">
+    <div class="container container--narrow">
+      <h2>Tell me what you want to build</h2>
+      <p class="intro">Send a short note about your idea, what you already have and where you're based. We can start with a free introductory conversation and decide what makes sense from there.</p>
+      <div class="actions"><a class="button" href={mail}>Request a free intro call</a></div>
+      <p class="note">Or write to <a href={mail}>{site.email}</a>. Please don't email passwords, access codes or other sensitive information.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .title { max-width: 18em; }
+  .intro { margin-top: 1.25rem; max-width: 42em; }
+  .note { margin-top: 1.25rem; font-size: 0.9375rem; }
+  .basics { margin-top: 2rem; }
+  .basics dt { flex-basis: 17rem; }
+  .basics dd { flex: 1 1 22rem; }
+  .steps { margin: 0; padding-left: 1.5rem; }
+  .steps li { padding-left: 0.5rem; }
+  .steps li::marker { color: var(--accent-dark); font-weight: 700; }
+  .steps li + li { margin-top: 1.5rem; }
+  .steps p { margin-top: 0.25rem; }
+  ul { padding-left: 1.25rem; }
+</style>

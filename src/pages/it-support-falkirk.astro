@@ -1,0 +1,108 @@
+---
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+const title = 'IT Support Falkirk | Home & Small Business | Denis Primc';
+const description =
+  'IT support in Falkirk for home users and small businesses. Windows, Microsoft 365 and network help. Remote support and visits within 10 miles by arrangement.';
+const mail = `mailto:${site.email}?subject=IT%20support%20enquiry%20-%20Falkirk`;
+const page = `${site.url}/it-support-falkirk/`;
+
+const services = [
+  ["Windows computers", "Help investigating slow performance, updates, application problems and Windows settings. Tell me the symptoms and any error messages so we can decide where to start."],
+  ["Microsoft 365 and email", "Guidance with Outlook, OneDrive, Microsoft 365 setup, sign-in issues and file access. Keep passwords and recovery codes private; never include them in your enquiry."],
+  ["Wi-Fi and networks", "Help troubleshooting connectivity and understanding your router, Wi-Fi or small-business network. Some faults need a visit, replacement equipment or help from your internet provider."],
+  ["Servers and cloud", "Practical guidance for Windows Server, Linux, Azure and self-hosted systems, including maintenance, access and setup questions."],
+  ["Backups and IT setup reviews", "Discuss how your files are backed up, how recovery would work and where your setup could be improved. This is practical guidance, not a guarantee of data recovery."],
+  ["Business website guidance", "Want to build your own business website? Get step-by-step guidance on domains, hosting, pages and updates, so you understand how to manage it."],
+];
+
+const questions = [
+  ["Do you help home users as well as businesses?", "Yes. You can ask about a personal Windows computer, Microsoft 365, email or a small-business IT setup. Describe what you need so I can confirm whether it is something I can help with."],
+  ["Can you visit my home or business?", "In-person help is available by arrangement within 10 miles of Falkirk, Scotland. Please include your town or postcode when asking about a visit."],
+  ["How much does support cost?", "Initial advice is free. The scope and any costs for further work are agreed before starting. Equipment, software subscriptions, domains and hosting may involve separate third-party costs."],
+  ["Do you offer emergency or guaranteed same-day support?", "I do not promise emergency or same-day availability. Email your requirements and we can discuss a suitable time and approach."],
+  ["What should I include in my enquiry?", "Explain the problem, the device or software involved, what you have already tried, and your location. Mention whether you prefer remote help or a visit. Do not send passwords, access codes or confidential files."],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', '@id': `${site.url}/#denis`, name: site.name, url: `${site.url}/`, email: site.email },
+    { '@type': 'WebPage', '@id': `${page}#page`, url: page, name: title, description, inLanguage: 'en-GB', about: { '@id': `${page}#service` } },
+    {
+      '@type': 'Service',
+      '@id': `${page}#service`,
+      name: 'IT support in Falkirk',
+      serviceType: 'IT support for home users and small businesses',
+      description: 'Remote IT support and in-person help within 10 miles of Falkirk, Scotland, by arrangement.',
+      provider: { '@id': `${site.url}/#denis` },
+      areaServed: 'Falkirk, Scotland, and locations within a 10-mile radius for in-person help',
+      url: page,
+    },
+  ],
+};
+---
+<Base title={title} description={description} schema={schema}>
+  <section class="container section">
+    <h1 class="title">IT support in Falkirk for home users and small businesses</h1>
+    <div class="stack intro">
+      <p class="lead">Computer trouble, Microsoft 365 questions or a network that is getting in your way? Get clear, practical help understanding the problem and choosing the next step.</p>
+      <p>I offer remote IT support and in-person help within 10 miles of Falkirk, Scotland, by arrangement. Start with free initial advice; we’ll agree the scope and any costs before further work.</p>
+    </div>
+    <div class="actions">
+      <a class="button" href={mail}>Ask about IT support</a>
+      <a class="button button--secondary" href="#services">See what I can help with</a>
+    </div>
+    <p class="note">Or write to <a href={mail}>{site.email}</a>.</p>
+  </section>
+
+  <section id="services" class="section section--card">
+    <div class="container">
+      <h2>Help with everyday IT problems</h2>
+      <dl class="rows services">
+        {services.map(([name, detail]) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}
+      </dl>
+      <p><a class="link" href="/start-online/">Learn about website-building help</a></p>
+    </div>
+  </section>
+
+  <section class="container section split">
+    <div class="stack">
+      <h2>Local visits around Falkirk, remote help wherever suitable</h2>
+      <p>For in-person support, my service area is within a 10-mile radius of Falkirk. Send your town or postcode and a short description of the issue so we can confirm coverage and arrange a suitable time. Visits are by arrangement, not a walk-in service.</p>
+      <p>Remote help may be a suitable first step for software, email and configuration questions. If the task needs hands-on work or a specialist, I’ll explain the limitations. Remote support is also available to customers outside the Falkirk area, including internationally, by arrangement.</p>
+    </div>
+    <div class="stack">
+      <h2>Personal help with a technical problem</h2>
+      <p>You’ll deal directly with me, Denis Primc. You can see what I work with before getting in touch.</p>
+      <p><a class="link" href={site.credentials}>View my Microsoft credentials</a><br><a class="link" href={site.youtube}>Watch my IT videos</a><br><a class="link" href={site.github}>See my projects on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="section section--card">
+    <div class="container container--narrow">
+      <h2>Questions about IT support in Falkirk</h2>
+      <div class="faq">
+        {questions.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container container--narrow">
+      <h2>Need IT help in Falkirk? Tell me what is going wrong.</h2>
+      <p class="intro">Start with a short email. Whether it is a computer problem, Microsoft 365 question or business website idea, we can discuss a practical next step.</p>
+      <div class="actions"><a class="button" href={mail}>Email {site.email}</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .title { max-width: 16em; }
+  .intro { margin-top: 1.25rem; max-width: 42em; }
+  .note { margin-top: 1.25rem; font-size: 0.9375rem; }
+  .services { margin-block: 2rem 1rem; }
+  .services dt { flex-basis: 17rem; }
+  .services dd { flex: 1 1 22rem; }
+</style>

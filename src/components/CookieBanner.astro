@@ -1,0 +1,37 @@
+<section class="banner" data-cookie-banner hidden aria-label="Analytics cookies">
+  <p>Can I use Google Analytics cookies to see which pages people visit? They are off unless you accept. <a href="/privacy/">Privacy</a></p>
+  <div class="choices">
+    <button class="button button--secondary" type="button" data-choice="accepted">Accept</button>
+    <button class="button button--secondary" type="button" data-choice="rejected">Reject</button>
+  </div>
+</section>
+
+<script>
+  import { loadAnalytics, readChoice, saveChoice } from '../scripts/analytics';
+
+  const banner = document.querySelector<HTMLElement>('[data-cookie-banner]')!;
+  const choice = readChoice();
+  if (choice === 'accepted') loadAnalytics();
+  if (!choice) banner.hidden = false;
+
+  banner.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((button) =>
+    button.addEventListener('click', () => {
+      saveChoice(button.dataset.choice as 'accepted' | 'rejected');
+      banner.hidden = true;
+      document.dispatchEvent(new Event('analytics-choice'));
+    }),
+  );
+</script>
+
+<style>
+  .banner {
+    position: fixed; inset: auto 1rem 1rem; z-index: 50; max-width: 54rem; margin-inline: auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+    padding: 1.125rem 1.375rem; background: var(--card); border: 1px solid var(--rule); border-radius: 16px;
+    box-shadow: 0 12px 40px rgb(11 36 84 / 0.16); font-size: 0.9375rem;
+  }
+  .banner[hidden] { display: none; }
+  p { flex: 1 1 20rem; }
+  .choices { display: flex; gap: 0.625rem; }
+  .button { padding: 0.6rem 1.25rem; }
+</style>

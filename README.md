@@ -1,72 +1,48 @@
-# Website Django Project
+# denisprimc.com
 
-A Dockerised Django application powering the denisprimc.com / primc.co.uk personal site. It now puts the YouTube channel front and centre with supporting resources and collaboration info.
+Personal site of Denis Primc: practical IT videos, a free password generator, and ways to work together.
 
-## Prerequisites
+Built with [Astro](https://astro.build) as static pages and hosted on Cloudflare Workers. There is no server code and no database.
 
-- Docker Engine
-- Docker Compose (v1.29+ or the `docker compose` plugin)
+## Work on it
 
-## Quick start
-
-```bash
-sudo docker-compose up --build
-```
-
-The development server listens on `http://localhost:8000` (from Windows, `http://192.168.2.210:8000`). Code changes hot-reload automatically.
-
-To stop the stack:
+Needs Node 22.23.4 or newer.
 
 ```bash
-sudo docker-compose down
+npm install
+npm run dev       # edit with live reload, http://localhost:4321
+npm run preview   # build and run it the way Cloudflare does, http://localhost:8787
 ```
 
-## Project structure
+## Change things
 
-- `portfolio/` – Django app with the homepage view and context data
-- `templates/` – Jinja-style HTML templates (extends `base.html`)
-- `static/css/styles.css` – Tailored styling for the personal brand
-- `docker-compose.yml` / `Dockerfile` – Containerised runtime
+| To change | Edit |
+| --- | --- |
+| Email, social links, Substack address | `src/data/site.ts` |
+| Videos on the homepage | `src/data/videos.ts`, with thumbnails in `src/assets/videos/` |
+| Page text | `src/pages/` |
+| Colours, type and shared styles | `src/styles/global.css` |
+| Header, footer, cookie banner | `src/components/` |
+| Redirects from old addresses | `public/_redirects` |
+| Security headers | `public/_headers` |
+| Image shown when a link is shared | `public/share.jpg` (1200 x 630) |
 
-## Customising content
+**Substack:** paste the address into `substack` in `src/data/site.ts`. Links then appear in the menu, homepage and footer.
 
-The homepage content lives in `portfolio/views.py`. Update the context dictionaries for:
+**New page:** add its address to `src/pages/sitemap.xml.ts` as well.
 
-- `hero`: headline, summary, and call-to-action buttons
-- `skills`, `experience`, `projects`: lists rendered on the page
-- `featured_videos`: pulled automatically from the linked YouTube channel (falls back to a default list if the feed is unavailable)
-- `contact`: email address and social links
+## Deploy
 
-Static styling can be tuned in `static/css/styles.css`. Add additional templates or sections by extending `templates/portfolio/home.html`.
+Cloudflare Workers Builds deploys every push to `main`:
 
-## Environment variables
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Non-production branch deploy command: `npx wrangler versions upload`
 
-Set these in `docker-compose.yml` or your host shell before `docker-compose up`:
+To deploy by hand, run `npx wrangler login` once, then `npm run deploy`.
 
-- `DJANGO_SECRET_KEY`: Django secret (defaults to a dev value)
-- `DJANGO_DEBUG`: `1` for debug (default), `0` for production mode
-- `DJANGO_ALLOWED_HOSTS`: Comma-separated list of domains (e.g. `denisprimc.com,www.denisprimc.com,primc.co.uk`)
-- `DJANGO_CSRF_TRUSTED_ORIGINS`: Comma-separated HTTPS origins for proxied/admin/form requests (e.g. `https://denisprimc.com,https://www.denisprimc.com`)
-- `PORTFOLIO_GITHUB_CACHE_TIMEOUT`: Cache duration (seconds) for public GitHub projects shown on the homepage (default `86400`, i.e. 24 hours)
+The Worker's name in Cloudflare must match `name` in `wrangler.jsonc` (`denisprimc-website`).
 
-## Keeping GitHub projects fresh
+## Privacy
 
-The GitHub section is cached to avoid rate limits. Update it manually or via cron with:
-
-```bash
-python manage.py refresh_github_projects --limit 6
-```
-
-With Docker Compose, wrap the command:
-
-```bash
-sudo docker compose run --rm web python manage.py refresh_github_projects --limit 6
-```
-
-Schedule the management command daily or weekly (for example via `cron`) to keep the cache current without restarting the app.
-
-## Next steps
-
-- Add HTTPS reverse proxy (nginx/Caddy) in front of the container for production.
-- Swap SQLite for PostgreSQL and configure persistent storage.
-- Automate deployments with GitHub Actions or another CI/CD tool.
+Google Analytics loads only after a visitor accepts it, and never on the password generator page. Visitors can change their choice at `/privacy/#cookies`. If you add a service that collects data, update `src/pages/privacy.astro`.
