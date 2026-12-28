@@ -2,19 +2,12 @@
 import { Image } from 'astro:assets';
 import portrait from '../assets/denis.jpg';
 import { site } from '../data/site';
+import { topics } from '../data/topics';
 import { videos } from '../data/videos';
 import Base from '../layouts/Base.astro';
 
 const [featured, ...others] = videos;
 const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
-
-const topics = [
-  ['Windows and servers', 'User accounts, domain controllers, remote desktop'],
-  ['Linux', 'Installing Ubuntu, basic commands, fixing errors'],
-  ['Microsoft 365', 'SharePoint, OneDrive, Outlook, Entra'],
-  ['Mac', 'Terminal, Homebrew, bootable USB drives'],
-  ['Remote access', 'AnyDesk, Cisco AnyConnect VPN'],
-];
 
 const schema = {
   '@context': 'https://schema.org',
@@ -49,11 +42,11 @@ const schema = {
       <h1>I started in IT at 38. You can start now.</h1>
       <p class="lead">I'm Denis, a support engineer with no formal IT education. I make practical, step-by-step videos for people who want to work in IT, and for those already on the helpdesk who want to move up.</p>
       <div class="actions">
-        <a class="button" href={site.youtube}>Watch on YouTube</a>
-        <a class="button button--secondary" href="#about">Read my story</a>
+        <a class="button button--subscribe" href={site.subscribe}>Subscribe on YouTube</a>
+        <a class="button button--secondary" href="#videos">See videos</a>
       </div>
     </div>
-    <Image src={portrait} alt="Denis sitting on a leather sofa, wearing a flat cap and a knitted jumper" widths={[460, 920]} sizes="(max-width: 520px) 90vw, 460px" class="hero__photo" loading="eager" fetchpriority="high" />
+    <Image src={portrait} alt="Denis sitting on a leather sofa, wearing a flat cap and a knitted jumper" widths={[208, 312, 460, 920]} sizes="(max-width: 700px) 104px, 460px" class="hero__photo" loading="eager" fetchpriority="high" />
   </section>
 
   <section id="videos" class="section section--card">
@@ -88,9 +81,19 @@ const schema = {
       <h2>What you can learn here</h2>
       <p>Real jobs from a support desk, shown on screen, one step at a time.</p>
     </div>
-    <dl class="rows topics__list">
-      {topics.map(([name, detail]) => <div><dt>{name}</dt><dd>{detail}</dd></div>)}
-    </dl>
+    <div class="topics__list">
+      {topics.map((topic, index) => (
+        <details open={index === 0}>
+          <summary>
+            <span class="topic__name">{topic.name}</span>
+            <span class="topic__detail">{topic.detail}</span>
+          </summary>
+          <ul>
+            {topic.videos.map((video) => <li><a href={watch(video.id)}>{video.title}</a></li>)}
+          </ul>
+        </details>
+      ))}
+    </div>
   </section>
 
   <section id="about" class="section about">
@@ -100,7 +103,10 @@ const schema = {
         <p>My first computer was a ZX Spectrum, in 1984. I loved computers from that day, but my working life went another way.</p>
         <p>In 2014 I changed career and took a job on a helpdesk. I was 38, with no formal IT education. Four years later I was working as a 2nd and 3rd line support engineer.</p>
         <p>That's who my videos are for: people starting where I started. One step at a time, in plain English.</p>
-        <p><a class="link" href={site.credentials}>See my Microsoft credentials</a></p>
+        <div class="actions about__actions">
+          <a class="button button--subscribe" href={site.subscribe}>Subscribe on YouTube</a>
+          <a class="link" href={site.credentials}>See my Microsoft credentials</a>
+        </div>
       </div>
     </div>
   </section>
@@ -156,6 +162,19 @@ const schema = {
   .hero .lead { max-width: 26em; margin-top: 1.5rem; }
   .hero__photo { flex: 1 1 21rem; min-width: 0; max-width: 460px; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
 
+  /* On phones the photo sits beside the headline, so the first video comes up sooner. */
+  @media (max-width: 700px) {
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 1.25rem 1rem; padding-block: 1.75rem 2.25rem; }
+    .hero__text { display: contents; }
+    .hero h1 { font-size: clamp(1.9rem, 9vw, 3rem); line-height: 1.06; }
+    .hero__photo { grid-area: 1 / 2; width: 100%; border-radius: 14px; }
+    .hero .lead { grid-column: 1 / -1; margin: 0; font-size: 1.0625rem; }
+    .hero .actions { grid-column: 1 / -1; margin: 0; gap: 0.5rem; }
+    .hero .button { padding: 0.75rem 0.8rem; font-size: 1rem; }
+    #videos { padding-block: 2.25rem 3.5rem; }
+    #videos .videos { margin-top: 1.25rem; }
+  }
+
   .heading-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }
   .videos { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 2rem; }
   .videos__list { flex: 1 1 22rem; min-width: 0; display: flex; flex-direction: column; gap: 1.5rem; }
@@ -171,11 +190,25 @@ const schema = {
 
   .topics__intro { flex: 1 1 18rem; }
   .topics__intro p { max-width: 22em; margin-top: 1rem; }
-  .topics__list { flex: 2 1 32rem; }
+  .topics__list { flex: 2 1 32rem; border-bottom: 1px solid var(--rule); }
+  .topics__list details { border-top: 1px solid var(--rule); }
+  .topics__list summary { position: relative; display: flex; flex-wrap: wrap; gap: 0.125rem 1.5rem; padding: 1rem 2.5rem 1rem 0; cursor: pointer; list-style: none; }
+  .topics__list summary::-webkit-details-marker { display: none; }
+  .topics__list summary::after { content: ''; position: absolute; top: 1.45rem; right: 0.5rem; width: 0.6rem; height: 0.6rem; border: solid var(--accent-dark); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform 0.15s; }
+  .topics__list details[open] summary::after { transform: translateY(0.3rem) rotate(225deg); }
+  .topics__list summary:hover .topic__name { color: var(--accent-dark); }
+  .topic__name { flex: 0 0 12rem; color: var(--heading); font-weight: 700; }
+  .topic__detail { flex: 1 1 14rem; }
+  .topics__list ul { margin: 0; padding: 0 0 1rem; list-style: none; }
+  .topics__list li a { display: block; padding-block: 0.5rem; font-weight: 600; }
+  @media (min-width: 700px) {
+    .topics__list ul { padding-left: 13.5rem; }
+  }
 
   .about { background: var(--heading); color: #D5DFEE; font-size: 1.125rem; }
   .about h2 { color: #FFFFFF; font-size: clamp(2rem, 3.6vw, 2.75rem); }
-  .about a { color: #FFFFFF; }
+  .about .link { color: #FFFFFF; }
+  .about__actions { align-items: center; gap: 0.875rem 1.75rem; }
 
   .extras { display: grid; gap: 1.5rem; }
   .extra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding: 2rem; }

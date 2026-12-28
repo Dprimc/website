@@ -20,6 +20,7 @@ npm run preview   # build and run it the way Cloudflare does, http://localhost:8
 | --- | --- |
 | Email, social links, Substack address | `src/data/site.ts` |
 | Videos on the homepage | `src/data/videos.ts`, with thumbnails in `src/assets/videos/` |
+| Topics and their videos on the homepage | `src/data/topics.ts` |
 | Page text | `src/pages/` |
 | Colours, type and shared styles | `src/styles/global.css` |
 | Header, footer, cookie banner | `src/components/` |
