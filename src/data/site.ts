@@ -4,6 +4,7 @@ export const site = {
   email: 'info@denisprimc.com',
   analyticsId: 'G-DW976164FZ',
   youtube: 'https://www.youtube.com/@denisprimc',
+  subscribe: 'https://www.youtube.com/@denisprimc?sub_confirmation=1', // opens YouTube's subscribe prompt
   linkedin: 'https://www.linkedin.com/in/denis-primc',
   github: 'https://github.com/Dprimc',
   credentials:

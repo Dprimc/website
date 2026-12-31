@@ -1,5 +1,5 @@
 <section class="banner" data-cookie-banner hidden aria-label="Analytics cookies">
-  <p>Can I use Google Analytics cookies to see which pages people visit? They are off unless you accept. <a href="/privacy/">Privacy</a></p>
+  <p>Can I count visits with Google Analytics cookies? They stay off unless you accept. <a href="/privacy/">Privacy</a></p>
   <div class="choices">
     <button class="button button--secondary" type="button" data-choice="accepted">Accept</button>
     <button class="button button--secondary" type="button" data-choice="rejected">Reject</button>
@@ -34,4 +34,10 @@
   p { flex: 1 1 20rem; }
   .choices { display: flex; gap: 0.625rem; }
   .button { padding: 0.6rem 1.25rem; }
+  @media (max-width: 480px) {
+    .banner { inset: auto 0.5rem 0.5rem; gap: 0.625rem; padding: 0.75rem 0.875rem; border-radius: 14px; font-size: 0.875rem; line-height: 1.45; }
+    p { flex-basis: 100%; }
+    .choices { flex: 1; }
+    .button { flex: 1; min-height: 2.75rem; padding: 0.4rem 1rem; }
+  }
 </style>

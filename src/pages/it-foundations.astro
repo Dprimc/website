@@ -1,0 +1,79 @@
+---
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+const title = 'IT Foundations for Small Businesses | Denis Primc';
+const description =
+  'Practical tutorials, articles and educational resources to help entrepreneurs, creators and small business owners build their business on the right technology from day one.';
+const page = `${site.url}/it-foundations/`;
+
+const learn = [
+  'Domain ownership and professional business email.',
+  'Microsoft 365 and cloud services.',
+  'Cybersecurity and data protection.',
+  'IT documentation and digital asset ownership.',
+  'Backups and business continuity.',
+  'Building IT foundations that support future growth.',
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', '@id': `${site.url}/#denis`, name: site.name, url: `${site.url}/` },
+    {
+      '@type': 'WebPage',
+      '@id': `${page}#page`,
+      url: page,
+      name: title,
+      description,
+      inLanguage: 'en-GB',
+      about: 'IT foundations for small businesses: education, not commercial IT services',
+      isPartOf: { '@id': `${site.url}/#website` },
+      author: { '@id': `${site.url}/#denis` },
+    },
+  ],
+};
+---
+<Base title={title} description={description} schema={schema}>
+  <section class="container section">
+    <h1 class="title">IT Foundations for Small Businesses</h1>
+    <div class="stack intro">
+      <p class="lead">Build your business on the right technology from day one.</p>
+      <p>Starting a business is challenging enough without having to worry about complicated IT systems or costly technology mistakes.</p>
+    </div>
+    <div class="actions">
+      <a class="button" href={`${site.youtube}/videos`}>Explore my tutorials and guides</a>
+      <a class="button button--secondary" href="#learn">What you'll learn</a>
+    </div>
+  </section>
+
+  <section id="learn" class="section section--card">
+    <div class="container">
+      <h2>What you can understand and own yourself</h2>
+      <p class="lead intro">Through practical tutorials, articles and educational resources, I help entrepreneurs, creators and small business owners understand:</p>
+      <ul class="learn">
+        {learn.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sage">
+    <div class="container container--narrow">
+      <h2>Informed decisions today, a stronger business tomorrow</h2>
+      <p class="intro">My goal is to help you make informed technology decisions today that will benefit your business tomorrow.</p>
+      <div class="actions">
+        <a class="button" href={`${site.youtube}/videos`}>Explore my tutorials and guides</a>
+        {site.substack && <a class="button button--secondary" href={site.substack}>Read the articles</a>}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .title { max-width: 16em; }
+  .intro { margin-top: 1.25rem; max-width: 42em; }
+  .learn { margin-top: 2rem; padding-left: 1.25rem; max-width: 42em; }
+  .learn li { padding-left: 0.4rem; font-weight: 600; }
+  .learn li::marker { color: var(--accent-dark); }
+  .learn li + li { margin-top: 0.75rem; }
+</style>

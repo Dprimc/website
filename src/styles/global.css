@@ -10,6 +10,7 @@
   --accent-dark: #075EA8;
   --accent-line: #A9C6E2;
   --teal: #3F7A75;
+  --yellow: #FFD23F;
   --border: #E1DED3;
   --rule: #D3CFC0;
   font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -52,6 +53,9 @@ a:hover { color: var(--heading); }
 .button:hover { background: var(--heading); border-color: var(--heading); color: #FFFFFF; }
 .button--secondary { background: var(--card); border-color: var(--accent-line); color: var(--accent-dark); }
 .button--secondary:hover { background: #FFFFFF; border-color: var(--accent-dark); color: var(--heading); }
+/* Yellow is kept for one job: subscribing. It matches the YouTube thumbnails. */
+.button--subscribe { background: var(--yellow); border-color: var(--yellow); color: var(--heading); }
+.button--subscribe:hover { background: #FFE07A; border-color: #FFE07A; color: var(--heading); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 2rem; }
 
 .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 1.75rem; }
