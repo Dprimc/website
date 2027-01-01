@@ -11,15 +11,51 @@
 // and Amazon's photos: its rules don't allow them to be typed or copied in.
 interface GearGroup {
   name: string;
-  items: { name: string; use: string; link: string }[];
+  items: { name: string; use?: string; link: string }[];
 }
 
-export const gear: GearGroup[] = [];
+export const gear: GearGroup[] = [
+  {
+    name: 'In my home lab',
+    items: [
+      {
+        name: 'Lenovo ThinkCentre M700',
+        use: 'I use four of these in my home lab for Linux, AI testing and other IT projects. They are older, but still very useful for learning.',
+        link: 'https://link.amazon/B0dddge3s',
+      },
+      {
+        name: 'Synology NAS',
+        link: 'https://link.amazon/B0eB4aRU8',
+      },
+    ],
+  },
+  {
+    name: 'For work and videos',
+    items: [
+      {
+        name: 'Apple MacBook Air 13-inch (M5)',
+        use: "My main computer. Compact, quiet and powerful enough for video editing, IT work and content creation. I think it's one of the best options for small creators.",
+        link: 'https://link.amazon/B072XMwO0',
+      },
+      {
+        name: 'Bluetooth mouse for MacBook',
+        use: "I've used it for about a year and I'm very happy with it. For me, it was 100% worth the money.",
+        link: 'https://link.amazon/B0dVg9tKP',
+      },
+      {
+        name: 'PreSonus audio equipment',
+        use: 'I use it to record my voice for my videos.',
+        link: 'https://link.amazon/B02Ol9QG6',
+      },
+    ],
+  },
+];
 
-// Stops the build if a link would not earn commission or does not go to Amazon.
+// Stops the build if a link does not go to Amazon or a full link has no tag.
+// The tag inside a short link can't be checked here.
 for (const item of gear.flatMap((group) => group.items)) {
   const url = new URL(item.link);
-  const short = ['amzn.to', 'amzn.eu'].includes(url.hostname);
+  const short = ['link.amazon', 'amzn.to', 'amzn.eu'].includes(url.hostname);
   const amazon = /^(www\.)?amazon\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(url.hostname);
   if (!short && !(amazon && url.searchParams.get('tag'))) {
     throw new Error(`src/data/gear.ts: "${item.name}" needs an Amazon affiliate link with your tag in it.`);
