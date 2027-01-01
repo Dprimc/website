@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { site } from '../data/site';
 
 // The password tool is left out on purpose: that page is marked noindex.
-const paths = ['/', '/start-online/', '/it-foundations/', '/privacy/'];
+const paths = ['/', '/start-online/', '/it-foundations/', '/home-lab/', '/privacy/'];
 
 export const GET: APIRoute = () =>
   new Response(
