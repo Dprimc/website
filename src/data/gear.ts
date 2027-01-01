@@ -33,6 +33,11 @@ export const gear: GearGroup[] = [
         use: 'A 16-port gigabit managed network switch.',
         link: 'https://www.amazon.co.uk/dp/B089KB35TV?th=1&linkCode=ll2&tag=denisprimc0e-21&linkId=6941c65495a25bb41e559cff223f6516&gaOptInStatus=true&ref_=as_li_ss_tl',
       },
+      {
+        name: 'Tapo P110M smart plugs (4-pack)',
+        use: 'Wi-Fi smart plugs with energy monitoring.',
+        link: 'https://link.amazon/B07uuNqE0',
+      },
     ],
   },
   {
