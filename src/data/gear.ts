@@ -38,6 +38,11 @@ export const gear: GearGroup[] = [
         use: 'Wi-Fi smart plugs with energy monitoring.',
         link: 'https://link.amazon/B07uuNqE0',
       },
+      {
+        name: 'Tapo C200 camera',
+        use: 'An indoor Wi-Fi security camera that pans and tilts.',
+        link: 'https://link.amazon/B00e12F7r',
+      },
     ],
   },
   {
