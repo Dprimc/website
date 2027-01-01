@@ -28,6 +28,11 @@ export const gear: GearGroup[] = [
         use: 'I use it to back up my iPhone photos and other files, as a file server, and to record my CCTV cameras.',
         link: 'https://link.amazon/B0eB4aRU8',
       },
+      {
+        name: 'TP-Link TL-SG116E switch',
+        use: 'A 16-port gigabit managed network switch.',
+        link: 'https://www.amazon.co.uk/dp/B089KB35TV?th=1&linkCode=ll2&tag=denisprimc0e-21&linkId=6941c65495a25bb41e559cff223f6516&gaOptInStatus=true&ref_=as_li_ss_tl',
+      },
     ],
   },
   {
