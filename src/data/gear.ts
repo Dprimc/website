@@ -11,7 +11,7 @@
 // and Amazon's photos: its rules don't allow them to be typed or copied in.
 interface GearGroup {
   name: string;
-  items: { name: string; use?: string; link: string }[];
+  items: { name: string; use: string; link: string }[];
 }
 
 export const gear: GearGroup[] = [
@@ -25,6 +25,7 @@ export const gear: GearGroup[] = [
       },
       {
         name: 'Synology NAS',
+        use: 'I use it to back up my iPhone photos and other files, as a file server, and to record my CCTV cameras.',
         link: 'https://link.amazon/B0eB4aRU8',
       },
     ],
