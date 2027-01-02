@@ -30,27 +30,27 @@ export const gear: GearGroup[] = [
       },
       {
         name: 'TP-Link TL-SG116E switch',
-        use: 'A 16-port gigabit managed network switch.',
+        use: 'A 16-port gigabit managed switch that I use in my home lab.',
         link: 'https://www.amazon.co.uk/dp/B089KB35TV?th=1&linkCode=ll2&tag=denisprimc0e-21&linkId=6941c65495a25bb41e559cff223f6516&gaOptInStatus=true&ref_=as_li_ss_tl',
       },
       {
         name: 'Tapo P110M smart plugs (4-pack)',
-        use: 'Wi-Fi smart plugs with energy monitoring.',
+        use: 'Wi-Fi smart plugs with energy monitoring that I use in my home lab.',
         link: 'https://link.amazon/B07uuNqE0',
       },
       {
         name: 'Tapo C200 camera',
-        use: 'An indoor Wi-Fi security camera that pans and tilts.',
+        use: 'An indoor Wi-Fi camera that pans and tilts. I use it in my home lab.',
         link: 'https://link.amazon/B00e12F7r',
       },
     ],
   },
   {
-    name: 'For work and videos',
+    name: 'For my videos and personal projects',
     items: [
       {
         name: 'Apple MacBook Air 13-inch (M5)',
-        use: "My main computer. Compact, quiet and powerful enough for video editing, IT work and content creation. I think it's one of the best options for small creators.",
+        use: "My main personal computer. Compact, quiet and powerful enough for video editing, home lab projects and content creation. I think it's one of the best options for small creators.",
         link: 'https://link.amazon/B072XMwO0',
       },
       {
