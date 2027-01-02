@@ -20,7 +20,7 @@ export const gear: GearGroup[] = [
     items: [
       {
         name: 'Lenovo ThinkCentre',
-        use: 'I have three ThinkCentre M900s in my home lab, and one of them runs my OPNsense firewall. I use the others, plus a Dell OptiPlex 7050, for Linux, AI testing and other IT projects. They are older, but still very useful for learning.',
+        use: 'I have three ThinkCentre M900s in my home lab, and one of them runs my OPNsense firewall. I use the other two for Linux, AI testing and other IT projects. I also have a Dell OptiPlex 7050, which I set up as a Minecraft server for my boys to play on with their friends. These computers are older, but still very useful.',
         link: 'https://link.amazon/B0dddge3s',
       },
       {
