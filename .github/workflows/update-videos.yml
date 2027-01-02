@@ -1,0 +1,37 @@
+name: Update latest videos
+
+# Every Monday morning. To run it now: Actions > Update latest videos > Run workflow.
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-videos
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: node scripts/update-videos.mjs
+      - name: Save new videos
+        run: |
+          git add -A src/data/latest.json src/assets/latest
+          if git diff --cached --quiet; then
+            echo "No new videos."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update latest videos"
+          git pull --rebase origin main
+          git push origin HEAD:main

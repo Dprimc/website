@@ -1,6 +1,8 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import portrait from '../assets/denis.jpg';
+import latestVideos from '../data/latest.json';
 import { site } from '../data/site';
 import { topics } from '../data/topics';
 import { videos } from '../data/videos';
@@ -8,6 +10,14 @@ import Base from '../layouts/Base.astro';
 
 const [featured, ...others] = videos;
 const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+
+// Filled in once a week by scripts/update-videos.mjs. Hidden while there are none.
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/latest/*.jpg', { eager: true });
+const latest = (latestVideos as { id: string; title: string; date: string }[]).flatMap((video) => {
+  const picture = pictures[`../assets/latest/${video.id}.jpg`]?.default;
+  return picture ? [{ ...video, picture }] : [];
+});
+const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const schema = {
   '@context': 'https://schema.org',
@@ -75,6 +85,21 @@ const schema = {
       </div>
     </div>
   </section>
+
+  {latest.length > 0 && (
+    <section class="container section">
+      <h2>Latest videos</h2>
+      <div class="latest">
+        {latest.map((video) => (
+          <a class="video video--latest" href={watch(video.id)}>
+            <Image src={video.picture} alt="" widths={[360, 720]} sizes="(max-width: 700px) 90vw, 370px" />
+            <h3>{video.title}</h3>
+            <p><time datetime={video.date}>{day.format(new Date(video.date))}</time></p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="container section split">
     <div class="topics__intro">
@@ -187,6 +212,11 @@ const schema = {
   .video--large img { width: 100%; border-radius: 14px; }
   .video--large h3 { margin-top: 1.125rem; font-size: 1.5625rem; line-height: 1.25; }
   .video--large p { margin-top: 0.5rem; font-size: inherit; }
+
+  .latest { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; margin-top: 2rem; }
+  .video--latest { display: block; }
+  .video--latest img { width: 100%; height: auto; }
+  .video--latest h3 { margin-top: 0.875rem; }
 
   .topics__intro { flex: 1 1 18rem; }
   .topics__intro p { max-width: 22em; margin-top: 1rem; }
