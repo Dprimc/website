@@ -40,7 +40,7 @@ export const gear: GearGroup[] = [
       },
       {
         name: 'Tapo C200 camera',
-        use: 'An indoor Wi-Fi camera that pans and tilts. I use it in my home lab.',
+        use: 'An indoor Wi-Fi camera that pans and tilts. I use it for testing in my home lab and as a security camera.',
         link: 'https://link.amazon/B00e12F7r',
       },
     ],
