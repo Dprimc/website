@@ -50,7 +50,7 @@ export const gear: GearGroup[] = [
     items: [
       {
         name: 'Apple MacBook Air 13-inch (M5)',
-        use: "My main personal computer. Compact, quiet and powerful enough for video editing, home lab projects and content creation. I think it's one of the best options for small creators with a limited budget!",
+        use: "My main personal computer. Compact, quiet and powerful enough for video editing, home lab projects and content creation. Everyone has a different budget. Mine is very low, and this is the computer I would recommend investing in.",
         link: 'https://link.amazon/B072XMwO0',
       },
       {
