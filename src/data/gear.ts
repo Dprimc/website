@@ -25,7 +25,7 @@ export const gear: GearGroup[] = [
       },
       {
         name: 'Synology NAS',
-        use: 'I use it to back up my iPhone photos and other files, as a file server, and to record my CCTV cameras.',
+        use: 'I use it to back up my iPhone photos and other files, and as a file server.',
         link: 'https://link.amazon/B0eB4aRU8',
       },
       {
@@ -59,7 +59,7 @@ export const gear: GearGroup[] = [
         link: 'https://link.amazon/B0dVg9tKP',
       },
       {
-        name: 'PreSonus audio equipment',
+        name: 'PreSonus AudioBox 96',
         use: 'I use it to record my voice for my videos.',
         link: 'https://link.amazon/B02Ol9QG6',
       },
