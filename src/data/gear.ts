@@ -60,7 +60,7 @@ export const gear: GearGroup[] = [
       },
       {
         name: 'PreSonus AudioBox 96',
-        use: 'I use it to record my voice for my videos.',
+        use: 'I bought this to record music, as I play guitar, but now I use it to record my voice for my YouTube videos. If I were buying a microphone just for voice, I would look at Shure or Rode.',
         link: 'https://link.amazon/B02Ol9QG6',
       },
     ],
