@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 >
   <section class="container section">
     <h1>My home lab gear</h1>
-    <p class="lead intro">This is the kit I use in my own home lab and to make my videos. If you want to build something similar, each item links to Amazon so you can check the details or buy it.</p>
+    <p class="lead intro">This is the kit I use in my own home lab and to make my videos. If you want to build something similar, most items link to Amazon so you can check the details or buy them. The older computers have no link, because they are best bought second-hand.</p>
     <p class="disclosure"><strong>As an Amazon Associate I earn from qualifying purchases.</strong> If you buy through a link marked "paid link", I may earn a small commission at no extra cost to you.</p>
 
     {gear.map((group) => (
@@ -19,7 +19,7 @@ import Base from '../layouts/Base.astro';
             <li class="card">
               <h3>{item.name}</h3>
               <p>{item.use}</p>
-              <a class="link" href={item.link} rel="sponsored" aria-label={`View ${item.name} on Amazon (paid link)`}>View on Amazon (paid link)</a>
+              {item.link && <a class="link" href={item.link} rel="sponsored" aria-label={`View ${item.name} on Amazon (paid link)`}>View on Amazon (paid link)</a>}
             </li>
           ))}
         </ul>

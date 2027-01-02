@@ -7,11 +7,12 @@
 //   ],
 // },
 //
+// Leave out link for anything without one, such as gear best bought second-hand.
 // Use your own Amazon affiliate links (SiteStripe makes them). Leave out prices, star ratings
 // and Amazon's photos: its rules don't allow them to be typed or copied in.
 interface GearGroup {
   name: string;
-  items: { name: string; use: string; link: string }[];
+  items: { name: string; use: string; link?: string }[];
 }
 
 export const gear: GearGroup[] = [
@@ -19,9 +20,12 @@ export const gear: GearGroup[] = [
     name: 'In my home lab',
     items: [
       {
-        name: 'Lenovo ThinkCentre',
-        use: 'I have three ThinkCentre M900s in my home lab, and one of them runs my OPNsense firewall. I use the other two for Linux, AI testing and other IT projects. I also have a Dell OptiPlex 7050, which I set up as a Minecraft server for my boys to play on with their friends. These computers are older, but still very useful.',
-        link: 'https://link.amazon/B0dddge3s',
+        name: 'Lenovo ThinkCentre M900',
+        use: 'I have three of these in my home lab. One runs my OPNsense firewall, and I use the other two for Linux, AI testing and other IT projects. They are older, but still very useful for learning. Look for a second-hand or refurbished one.',
+      },
+      {
+        name: 'Dell OptiPlex 7050',
+        use: 'I set this up as a Minecraft server for my boys to play on with their friends. This is another older computer worth looking for second-hand or refurbished.',
       },
       {
         name: 'Synology NAS',
@@ -70,6 +74,7 @@ export const gear: GearGroup[] = [
 // Stops the build if a link does not go to Amazon or a full link has no tag.
 // The tag inside a short link can't be checked here.
 for (const item of gear.flatMap((group) => group.items)) {
+  if (!item.link) continue;
   const url = new URL(item.link);
   const short = ['link.amazon', 'amzn.to', 'amzn.eu'].includes(url.hostname);
   const amazon = /^(www\.)?amazon\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(url.hostname);
